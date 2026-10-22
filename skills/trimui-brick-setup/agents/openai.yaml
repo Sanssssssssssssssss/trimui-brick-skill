@@ -1,0 +1,4 @@
+interface:
+  display_name: "TRIMUI Brick 配置助手"
+  short_description: "配置 Brick 与 Brick Pro，保护存档并匹配金手指和画面效果"
+  default_prompt: "使用 $trimui-brick-setup 检查我的掌机，保护指定存档并配置金手指、主题和显示效果。"
