@@ -1,51 +1,73 @@
-# TRIMUI Brick 配置 Skill
+<p align="center">
+  <strong>简体中文</strong> &nbsp;·&nbsp; <a href="./README.en.md">English</a>
+</p>
 
-给 Codex 使用的 **Brick / Brick Pro 配置助手**：识别设备与系统，保护指定游戏存档，再处理金手指、主题、复古外框、明亮滤镜和 NDS 双屏布局。
+<p align="center">
+  <img src="./docs/pit-stop.webp" width="100%" alt="微缩车队为紫色掌机做赛前准备，叉车把存储卡送进保护箱，技师在屏幕旁比对色卡。">
+</p>
 
-重点是让已有的卡更好用，并留下可核对的备份和恢复步骤。
+<h1 align="center">TRIMUI Brick 配置 Skill</h1>
 
-## 使用
+<p align="center">
+  用 Codex 给 Brick 和 Brick Pro 调画面、配金手指，先把指定存档备份到电脑。
+</p>
 
-将仓库中的 [`skills/trimui-brick-setup`](skills/trimui-brick-setup) 文件夹复制到 `~/.codex/skills/`。Windows 通常是 `%USERPROFILE%\.codex\skills\`。已有同名 skill 时先比较内容并保留旧版本。重新启动 Codex 会话后，可以说：
+<p align="center">
+  <a href="./skills/trimui-brick-setup/">安装目录</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/saves-and-rollback.md">备份与恢复</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/sources-and-validation.md">实测记录</a>
+</p>
 
-> 使用 $trimui-brick-setup 检查我的 Brick Pro。只备份我指定的游戏存档，保留分类，给准确匹配的游戏配金手指；GBA 保持当前大小，GB/GBC 加复古外框。
+想给 GB 加一圈复古外框，又怕改掉已经调好的 GBA 画面？把需要调整的机种、想保护的存档和要保留的设置告诉 Codex。它会沿着这张卡的启动脚本查到实际使用的模拟器、核心和配置文件。
 
-也支持先研究方案：
+## 安装
 
-> 使用 $trimui-brick-setup 看看我的 NDS 怎么设置大主屏、小副屏。先读配置并解释方案。
+复制完整的 [`trimui-brick-setup` 文件夹](skills/trimui-brick-setup) 到 `~/.codex/skills/`。Windows 上通常是 `%USERPROFILE%\.codex\skills\`。已有同名版本时，先比较并备份旧版。确认下面的文件存在，然后开启新的 Codex 会话。
 
-Skill 会依据本次授权决定是否修改设备。插入 SD 卡后会重新核对盘符、设备和系统布局。
-
-## 包含内容
-
-| 内容 | 作用 |
-| --- | --- |
-| `SKILL.md` | 设备识别、操作顺序、授权范围、验证与交接 |
-| `references/` | 存档、金手指匹配、显示、DS / PortMaster 及来源 |
-| `scripts/card_snapshot.py` | 按明确文件清单备份到电脑，校验备份或原文件 |
-| `scripts/rom_identity.py` | 读取 ROM / ZIP 内 ROM 的哈希与部分平台头信息 |
-
-辅助脚本只需 Python 3.11+，使用标准库。它们不会向源 SD 卡写入。配置写入由 Agent 按实际设备和用户要求生成，避免把某张卡的盘符、路径和个人偏好写死。
-
-## 验证边界
-
-流程来自一次 Brick Pro TG4040 的实际配置：保存了指定游戏存档，校验了配置写入和受保护文件，并收到一款 GBA 游戏显示满血的用户反馈。**这不等于所有游戏金手指均经过实测。**
-
-- Brick 原版：纳入识别与适配流程，尚无本项目的实机验证。
-- 复古显示：配置与文件路径已验证；掌机显示和帧率检查由用户稍后进行。
-- NDS：检查了已装 DraStic 配置并研究布局；具体按键与布局仍需按版本验证。
-- 备份工具：通过临时目录中的真实文件复制、损坏检测、路径越界和 ZIP 选择测试。
-
-详见 [来源与实测范围](skills/trimui-brick-setup/references/sources-and-validation.md)。固件替换需要另行制定型号对应的恢复方案；本项目没有刷机验证。
-
-## 开发检查
-
-```sh
-python -X utf8 -m unittest discover -s tests -v
+```text
+~/.codex/skills/trimui-brick-setup/SKILL.md
 ```
 
-测试只使用生成的假存档与 ROM 头，不需要掌机或商业游戏。GitHub Actions 在 Windows 和 Linux 上运行同一组测试。
+## 第一次接卡
 
-## 许可
+先在掌机上保存并退出游戏。等写入结束，再打开 USB 存储模式，或关机取卡接读卡器。遇到格式化或修复提示时先取消。
 
-原创文档与辅助代码使用 [MIT License](LICENSE)。第三方主题、遮罩、模拟器与数据库按各自上游许可使用；本仓库提供来源和适配方法。仓库不包含个人存档、设备序列号、ROM、BIOS 或商业游戏资源。
+**先让它认卡**，确认设备、系统和存档位置。下面的游戏名可换成你自己的。
+
+> 使用 `$trimui-brick-setup` 只读检查刚接入的 Brick Pro。找出《灯塔》实际使用的核心、普通存档和所有即时存档，列出备份清单，等我确认。
+
+**再给出具体任务**，比如只调整一组画面设置。
+
+> 使用 `$trimui-brick-setup` 把《灯塔》的存档和要改的配置备份到电脑。校验通过后，只给 GB 和 GBC 加复古外框。保留 GBA 当前比例和游戏分类。最后告诉我备份在哪、怎样撤销。
+
+每次接卡都要重新确认盘符和设备。Brick 是 TG3040，Brick Pro 是 TG4040，部分系统会共用 `tg5040` 目录，仅凭目录名无法认定机型。
+
+## 哪些改动可以撤销
+
+写入前，Codex 把所选存档和待改配置复制到电脑上的新目录，核对 SHA-256，再检查源文件有没有变化。卡断开或文件变化时会停下来。写入后按清单复核，记录新增和替换的文件。
+
+撤销外框时只恢复相关配置，保留后来玩出的进度。**选定文件的备份只能保护清单里的内容。** 更换固件需要单独准备适配机型的恢复方案。
+
+| 想做的事 | 从哪里看起 |
+| --- | --- |
+| 找到存档、即时存档与关联文件 | [备份清单和恢复步骤](skills/trimui-brick-setup/references/saves-and-rollback.md) |
+| 给某一版游戏匹配金手指 | [ROM 版本、哈希和启用方式](skills/trimui-brick-setup/references/cheats.md) |
+| 改主题、滤镜、外框和缩放 | [显示配置](skills/trimui-brick-setup/references/visuals.md) |
+| 设置 NDS 主副屏或检查移植游戏 | [DraStic 布局和 PortMaster](skills/trimui-brick-setup/references/ds-and-ports.md) |
+
+## 实机验证到哪一步
+
+Brick Pro TG4040 上已完成指定存档备份、配置写入和受保护文件校验。用户反馈一款 GBA 游戏已显示满血。原版 Brick 仍待实机验证。外框效果、滤镜帧率和 NDS 按键布局也需要在相应版本上确认。[查看来源和实测范围](skills/trimui-brick-setup/references/sources-and-validation.md)
+
+安全弹出后，重开游戏，先确认旧进度能读，再检查画面、按键和流畅度。
+
+## 单独使用备份工具
+
+Python 3.11 及以上版本即可运行，依赖均来自标准库。在 `skills/trimui-brick-setup/` 下准备 [`selected-files.json`](skills/trimui-brick-setup/references/saves-and-rollback.md#helper-commands)，只填核对过的卡内相对路径。把示例的 `X:/` 换成本次确认的盘符，目标选电脑上尚不存在的目录。
+
+```powershell
+python scripts/card_snapshot.py backup --root X:/ --files-from selected-files.json --dest C:/handheld-backups/run-001
+python scripts/card_snapshot.py verify --root C:/handheld-backups/run-001/files --manifest C:/handheld-backups/run-001/manifest.json
+```
+
+[`card_snapshot.py`](skills/trimui-brick-setup/scripts/card_snapshot.py) 按清单备份和校验，[`rom_identity.py`](skills/trimui-brick-setup/scripts/rom_identity.py) 读取 ROM 或 ZIP 内指定成员的标识。两个脚本都只读源卡。
+
+在仓库根目录运行 `python -X utf8 -m unittest discover -s tests -v`。测试使用临时文件，无需掌机。原创文档和代码采用 [MIT 许可](LICENSE)。第三方资源遵循各自许可，游戏、BIOS 和个人存档由使用者自行准备。
