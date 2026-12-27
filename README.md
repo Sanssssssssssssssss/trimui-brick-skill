@@ -1,3 +1,8 @@
+<h1 align="center">
+  <img src="./docs/wordmark.svg" width="366" alt=""><br>
+  <sub>TRIMUI Brick 配置 Skill</sub>
+</h1>
+
 <p align="center">
   <strong>简体中文</strong> &nbsp;·&nbsp; <a href="./README.en.md">English</a>
 </p>
@@ -6,17 +11,16 @@
   <img src="./docs/pit-stop.webp" width="100%" alt="微缩车队为紫色掌机做赛前准备，叉车把存储卡送进保护箱，技师在屏幕旁比对色卡。">
 </p>
 
-<h1 align="center">TRIMUI Brick 配置 Skill</h1>
-
 <p align="center">
-  用 Codex 给 Brick 和 Brick Pro 调画面、配金手指，先把指定存档备份到电脑。
+  <strong>给 GB 加个复古外框，GBA 还用原来的比例。</strong><br>
+  让 Codex 先备份指定存档和配置，再调整 Brick 或 Brick Pro。
 </p>
 
 <p align="center">
-  <a href="./skills/trimui-brick-setup/">安装目录</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/saves-and-rollback.md">备份与恢复</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/sources-and-validation.md">实测记录</a>
+  <strong><a href="#安装">安装</a></strong> &nbsp;·&nbsp; <a href="#第一次接卡">第一次接卡</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/saves-and-rollback.md">备份与恢复</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/sources-and-validation.md">实测记录</a>
 </p>
 
-想给 GB 加一圈复古外框，又怕改掉已经调好的 GBA 画面？把需要调整的机种、想保护的存档和要保留的设置告诉 Codex。它会沿着这张卡的启动脚本查到实际使用的模拟器、核心和配置文件。
+告诉 Codex 要调哪个机种、保留哪些设置。它会顺着卡上的启动脚本，找到实际使用的模拟器、核心和配置文件。
 
 ## 安装
 

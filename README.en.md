@@ -1,3 +1,8 @@
+<h1 align="center">
+  <img src="./docs/wordmark.svg" width="366" alt=""><br>
+  <sub>TRIMUI Brick Setup</sub>
+</h1>
+
 <p align="center">
   <a href="./README.md">简体中文</a> &nbsp;·&nbsp; <strong>English</strong>
 </p>
@@ -6,17 +11,16 @@
   <img src="./docs/pit-stop.webp" width="100%" alt="A miniature pit crew tunes a purple handheld while a forklift carries its memory card to a padded case.">
 </p>
 
-<h1 align="center">TRIMUI Brick Setup</h1>
-
 <p align="center">
-  Use Codex to back up saves and tune your Brick or Brick Pro.
+  <strong>Give your Game Boy games a bezel. Keep the GBA scaling you like.</strong><br>
+  Codex backs up the saves and settings you choose before tuning your Brick or Brick Pro.
 </p>
 
 <p align="center">
-  <a href="./skills/trimui-brick-setup/">Skill folder</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/saves-and-rollback.md">Rollback</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/sources-and-validation.md">Hardware tests</a>
+  <strong><a href="#install">Install</a></strong> &nbsp;·&nbsp; <a href="#connect-a-card-for-the-first-time">First connection</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/saves-and-rollback.md">Rollback</a> &nbsp;·&nbsp; <a href="./skills/trimui-brick-setup/references/sources-and-validation.md">Hardware tests</a>
 </p>
 
-Want a bezel for Game Boy games while keeping your GBA setup exactly as it is? Tell Codex which systems to adjust, which saves to protect and what to leave alone. The skill follows the launch scripts on your card to find the emulator, core and settings your games actually use.
+Tell Codex which systems to tune and which settings to keep. It follows the launch scripts on your card to find the active emulator, core and configuration files.
 
 ## Install
 
